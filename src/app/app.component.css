@@ -1,0 +1,47 @@
+html, body {
+    overflow: auto;  /* Disable scrolling */
+    height: 100vh;
+    margin: 0;
+    margin: 0; 
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+    height: 100%; 
+}
+
+h1 {
+    font-family: times, Times New Roman, times-roman, georgia, serif;
+color: #444;
+margin: 0;
+padding: 0px 0px 6px 0px;
+font-size: 41px;
+line-height: 44px;
+letter-spacing: -2px;
+font-weight: bold;
+}
+
+
+.content {
+  max-width: 800px;
+  width: 90%;
+  margin: 8.5rem auto;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 20px 40px 20px rgba(0, 0, 0, 0.08);
+  padding: 2rem;
+  transition: all 0.3s ease;
+}
+
+.content {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+h2 {
+    font-family: times, Times New Roman, times-roman, georgia, serif;
+color: #444;
+margin: 0;
+padding: 0px 0px 6px 0px;
+font-size: 41px;
+line-height: 44px;
+letter-spacing: -2px;
+font-weight: bold;
+}

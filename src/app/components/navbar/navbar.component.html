@@ -1,0 +1,49 @@
+<header class="fixed inset-x-0 top-0 z-30 mx-auto w-full max-w-screen-md border border-gray-100 bg-white/80 py-3 shadow backdrop-blur-lg md:top-6 md:rounded-3xl 
+    lg:max-w-screen-lg lg:px-5">
+    <div class="px-4">
+        <div class="flex items-center justify-between">
+            <div class="flex shrink-0">
+                <a aria-current="page" class="flex items-center" href="/">
+                    <img class="h-10 w-auto" src="assets/logo.png" alt="Niine Logo">
+                    <p class="sr-only">Ecommerce Report Automation</p>
+                </a>
+            </div>
+            <!-- <div class="hidden md:flex md:items-center md:justify-center md:gap-5 lg:gap-4">
+                <button aria-current="page" (click)="exportToCsv()"
+                    class="inline-block rounded-lg px-2 py-1 p-3 text-sm font-medium text-gray-900 
+                    transition-all duration-200 hover:bg-gray-100 hover:text-gray-900 border-4"
+                    >Export to CSV
+                </button>
+            </div> -->
+            <div class="relative inline-block text-left" #dropdown>
+                <!-- Dropdown trigger -->
+                <button (click)="toggleDropdown()"
+                    class="cursor-pointer inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    {{ selectedItem }}
+                    <!-- Down arrow -->
+                    <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+
+                <!-- Dropdown menu -->
+                <div *ngIf="isOpen"
+                    class="cursor-pointer absolute right-0 mt-2 w-56 origin-top-right rounded-xl bg-white shadow-lg ring-1 ring-black/5 focus:outline-none z-50">
+                    <div class="py-2">
+                        <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition"
+                            (click)="selectItem('Other Depot Sales', '/depot-files')">Other Depot Sales</a>
+
+                        <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition"
+                            (click)="selectItem('Stock Projection', '/stock-tracking-files')">Packet Wise Stock Tracking</a>
+
+                        <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition"
+                            (click)="selectItem('Sale Tracking', '/sale-tracking')">Sale Tracking</a>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</header>

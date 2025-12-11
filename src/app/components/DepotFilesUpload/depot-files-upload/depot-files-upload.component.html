@@ -1,0 +1,92 @@
+<div>
+    <div style="display: flex; flex-direction: column; align-items: center;"><br>
+        <h2>Depot Sales Files Upload</h2><br>
+
+        <div class="mt-8 grid grid-cols-2 gap-12">
+            <!-- Flipkart -->
+            <div>
+                <label for="file1" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                    Sales Report - Flipkart (.xlsx)
+                </label>
+                <input #file1 type="file" id="file1" class="cursor-pointer block w-full text-md text-gray-900 border border-gray-300 rounded-lg cursor-pointer 
+             bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 
+             dark:border-gray-600 dark:placeholder-gray-400" />
+            </div>
+
+            <!-- Amazon -->
+            <div>
+                <label for="file2" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                    Sales Report - Amazon (.csv)
+                </label>
+                <input #file2 type="file" id="file2" class="cursor-pointer block w-full text-md text-gray-900 border border-gray-300 rounded-lg cursor-pointer 
+             bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 
+             dark:border-gray-600 dark:placeholder-gray-400" />
+            </div>
+
+            <!-- JioMart -->
+            <div>
+                <label for="file3" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                    Sales Report - Jio Mart (.csv)
+                </label>
+                <input #file3 type="file" id="file3" class="cursor-pointer block w-full text-md text-gray-900 border border-gray-300 rounded-lg cursor-pointer 
+             bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 
+             dark:border-gray-600 dark:placeholder-gray-400" />
+            </div>
+
+            <!-- Myntra -->
+            <div>
+                <label for="file4" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                    Sales Report - Myntra SJIT (.csv)
+                </label>
+                <input #file4 type="file" id="file4" class="cursor-pointer block w-full text-md text-gray-900 border border-gray-300 rounded-lg cursor-pointer 
+             bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 
+             dark:border-gray-600 dark:placeholder-gray-400" />
+            </div>
+        </div>
+
+        <!-- Upload button -->
+        <button type="button"
+            (click)="uploadFiles(file1.files ?? undefined, file2.files ?? undefined, file3.files ?? undefined, file4.files ?? undefined)"
+            class="mt-15 cursor-pointer px-6 py-2 text-white bg-blue-600 rounded-lg shadow hover:bg-blue-700 
+         focus:outline-none focus:ring-2 focus:ring-blue-500">
+            Upload Files
+        </button>
+
+        <!-- Modal -->
+        <div *ngIf="isSuccessModalOpen" class="fixed inset-0 flex items-center justify-center backdrop-blur z-50">
+            <div class="bg-white rounded-2xl shadow-lg p-6 w-80 text-center">
+
+                <!-- success text -->
+                <h2 class="text-lg font-semibold mb-4">Files successfully uploaded</h2>
+
+                <!-- loading text -->
+                <h3 class="text-md font-medium mb-4">Generating Consolidated Report....</h3>
+                <p class="text-md text-gray-400 font-medium mb-4">Please check your mail for Final Consolidated report</p>
+
+                <!-- <img src="https://i.gifer.com/YCZH.gif" alt="Loading..." class="mx-auto w-40 h-40" /> -->
+                 <iframe src="https://lottie.host/embed/93cda1c0-0455-4d60-960e-4e1102406546/So1bB4ZCtP.lottie" class="mx-auto"></iframe>
+
+                <button class="cursor-pointer bg-blue-500 text-white px-4 py-2 rounded-xl hover:bg-blue-700 transition"
+                    (click)="closeModal()">
+                    Ok
+                </button>
+            </div>
+        </div>
+
+
+        <!-- Modal (show when isModalOpen is true) -->
+        <div *ngIf="isErrorModalOpen" class="fixed inset-0 flex items-center justify-center backdrop-blur z-50">
+            <div class="bg-white rounded-2xl shadow-lg p-6 w-80 text-center">
+                <h2 class="text-lg font-semibold mb-4">Error uploading files!</h2>
+                <p><strong>Error: </strong>{{errorMessage}}</p><br>
+                <p class="text-sm text-gray-400">Please contact Agastya for any queries</p><br>
+
+                <button class="cursor-pointer bg-blue-100 text-white px-4 py-2 rounded-xl hover:bg-blue-700 transition"
+                    (click)="closeModal()">
+                    Ok
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,142 @@
+<div>
+    <div style="display: flex; flex-direction: column; align-items: center;"><br>
+        <h2>MTD Sale Tracking </h2><br>
+
+        <div class="mt-8 grid grid-cols-2 gap-12">
+            <!-- E Com Packet Wise Stock Tracking -->
+            <div>
+                <label for="file1" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                    E-CommMTDSaleReport.xlsx
+                </label>
+                <input #file1 type="file" id="file1" class="cursor-pointer block w-full text-md text-gray-900 border border-gray-300 rounded-lg cursor-pointer 
+             bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 
+             dark:border-gray-600 dark:placeholder-gray-400" />
+            </div>
+        </div>
+
+        <!-- Upload button -->
+        <button type="button" (click)="uploadSaleTrackingFile(file1.files ?? undefined)" class="mt-15 cursor-pointer px-6 py-2 text-white bg-blue-600 rounded-lg shadow hover:bg-blue-700 
+         focus:outline-none focus:ring-2 focus:ring-blue-500">
+            Upload File
+        </button>
+
+        <!-- <div *ngIf="isSuccessModalOpen" class="fixed inset-0 flex items-center justify-center backdrop-blur z-50 mt-10">
+            <div class="bg-white rounded-2xl shadow-lg p-6 w-100 text-center">
+
+                <h2 class="text-lg font-semibold mb-4">File successfully uploaded</h2>
+
+                <h3 class="text-md font-medium mb-4">Updating Data In Dashboard....</h3>
+                <p class="text-md text-gray-400 font-medium mb-4 mt-10">
+                    MTD sales are updated daily &#64;3 PM <br>
+                    <a href="https://ap-south-1.quicksight.aws.amazon.com/sn/accounts/339712928391/dashboards/11bced08-e22b-4ae9-a02f-2bf4667739d6?directory_alias=niineanalytics123"
+                        class="text-blue-500 underline font-semibold hover:text-blue-600" target="_blank"
+                        rel="noopener noreferrer">
+                        Quicksight Dashboard
+                    </a>
+                </p>
+
+                <iframe src="https://lottie.host/embed/93cda1c0-0455-4d60-960e-4e1102406546/So1bB4ZCtP.lottie"
+                    class="mx-auto"></iframe>
+
+                <button class="cursor-pointer bg-blue-500 text-white px-4 py-2 rounded-xl hover:bg-blue-700 transition"
+                    (click)="closeModal()">
+                    Ok
+                </button>
+            </div>
+        </div> -->
+
+        <div *ngIf="isSuccessModalOpen" class="fixed inset-0 flex items-center justify-center backdrop-blur z-50 mt-10">
+            <div class="bg-white rounded-2xl shadow-lg p-6 w-100 text-center">
+                <h2 class="text-lg font-semibold mb-4 text-green-600">✅ File Successfully Uploaded</h2>
+
+                <!-- Display final status -->
+                <p class="text-sm text-gray-600 mb-4 italic">{{ reportStatus }}</p>
+
+                <!-- <h3 class="text-md font-medium mb-4">Updating Data In Dashboard....</h3> -->
+
+                <p class="text-md text-gray-400 font-medium mb-4 mt-10">
+                    MTD sales are updated daily &#64;3 PM <br>
+                    <a href="https://ap-south-1.quicksight.aws.amazon.com/sn/accounts/339712928391/dashboards/9cabc165-264d-4117-9a24-27231953c569?directory_alias=niineanalytics123"
+                        class="text-blue-500 underline font-semibold hover:text-blue-600" target="_blank"
+                        rel="noopener noreferrer">
+                        Quicksight Dashboard
+                    </a>
+                    <!-- <iframe width="960" height="720"
+                        src="https://ap-south-1.quicksight.aws.amazon.com/sn/embed/share/accounts/339712928391/dashboards/9cabc165-264d-4117-9a24-27231953c569?directory_alias=niineanalytics123"
+                        class="text-blue-500 underline font-semibold hover:text-blue-600" target="_blank" >
+                        Quicksight Dashboard
+                    </iframe> -->
+                </p>
+
+                <iframe src="https://lottie.host/embed/93cda1c0-0455-4d60-960e-4e1102406546/So1bB4ZCtP.lottie"
+                    class="mx-auto"></iframe>
+
+                <button class="cursor-pointer bg-blue-500 text-white px-4 py-2 rounded-xl hover:bg-blue-700 transition"
+                    (click)="closeModal()">
+                    Ok
+                </button>
+            </div>
+        </div>
+
+
+        <!-- Display status while processing (before modal opens) -->
+        <!-- <p *ngIf="reportStatus && !isSuccessModalOpen && !isErrorModalOpen" [ngClass]="{
+    'text-green-600 font-semibold': reportStatus.toLowerCase().includes('successfully') || reportStatus.toLowerCase().includes('completed'),
+    'text-red-600 font-semibold': reportStatus.toLowerCase().includes('failed') || reportStatus.toLowerCase().includes('error'),
+    'text-yellow-600 font-semibold animate-pulse': !reportStatus.toLowerCase().includes('successfully') && 
+                                                     !reportStatus.toLowerCase().includes('failed') && 
+                                                     !reportStatus.toLowerCase().includes('error')
+  }">
+            Current Report Status: {{ reportStatus }}
+        </p> -->
+
+        <!-- Loading indicator while processing -->
+        <div *ngIf="reportStatus && !reportStatus.toLowerCase().includes('successfully') && 
+            !reportStatus.toLowerCase().includes('failed') && 
+            !isSuccessModalOpen && !isErrorModalOpen"
+            class="flex flex-col items-center justify-center p-4 bg-blue-50 rounded-lg border border-blue-200 mt-2">
+
+            <!-- Spinner -->
+            <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-3"></div>
+
+            <!-- Status text -->
+            <p class="text-blue-700 font-semibold">{{ reportStatus }}</p>
+        </div>
+
+
+
+        <div *ngIf="isErrorModalOpen" class="fixed inset-0 flex items-center justify-center backdrop-blur z-50">
+            <div class="bg-white rounded-2xl shadow-lg p-6 w-80 text-center">
+                <h2 class="text-lg font-semibold mb-4 text-red-600">❌ Error Uploading File!</h2>
+
+                <!-- Display error status/message -->
+                <div class="bg-red-50 border border-red-200 rounded-lg p-3 mb-4">
+                    <p class="text-sm text-red-800"><strong>Error:</strong></p>
+                    <p class="text-sm text-red-600 mt-2">{{ errorMessage }}</p>
+                </div>
+
+                <p class="text-sm text-gray-400">Please contact Agastya for any queries</p><br>
+
+                <button class="cursor-pointer bg-red-500 text-white px-4 py-2 rounded-xl hover:bg-red-700 transition"
+                    (click)="closeModal()">
+                    Ok
+                </button>
+            </div>
+        </div>
+
+
+        <!-- <div *ngIf="isErrorModalOpen" class="fixed inset-0 flex items-center justify-center backdrop-blur z-50">
+            <div class="bg-white rounded-2xl shadow-lg p-6 w-80 text-center">
+                <h2 class="text-lg font-semibold mb-4">Error uploading files!</h2>
+                <p><strong>Error: </strong>{{errorMessage}}</p><br>
+                <p class="text-sm text-gray-400">Please contact Agastya for any queries</p><br>
+
+                <button class="cursor-pointer bg-blue-100 text-white px-4 py-2 rounded-xl hover:bg-blue-700 transition"
+                    (click)="closeModal()">
+                    Ok
+                </button>
+            </div>
+        </div> -->
+
+    </div>
+</div>
